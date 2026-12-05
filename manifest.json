@@ -1,0 +1,119 @@
+{
+  "manifest_version": "0.2",
+  "name": "spire",
+  "display_name": "Spire (read-only)",
+  "version": "1.2.0",
+  "description": "Read-only access to your Spire Systems business database: customers, vendors, inventory, sales orders, sales history, purchase orders, and income statements / balance sheets built from the general ledger.",
+  "author": {
+    "name": "Alex"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "SPIRE_URL": "${user_config.spire_url}",
+        "SPIRE_USERNAME": "${user_config.username}",
+        "SPIRE_PASSWORD": "${user_config.password}",
+        "SPIRE_COMPANY": "${user_config.company}",
+        "SPIRE_ALLOW_SELF_SIGNED": "${user_config.allow_self_signed}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "spire_list_companies",
+      "description": "List company databases"
+    },
+    {
+      "name": "spire_customers",
+      "description": "Search customers"
+    },
+    {
+      "name": "spire_vendors",
+      "description": "Search vendors"
+    },
+    {
+      "name": "spire_inventory_items",
+      "description": "Search inventory items"
+    },
+    {
+      "name": "spire_sales_orders",
+      "description": "Search sales orders"
+    },
+    {
+      "name": "spire_sales_history",
+      "description": "Search invoiced sales history"
+    },
+    {
+      "name": "spire_purchase_orders",
+      "description": "Search purchase orders"
+    },
+    {
+      "name": "spire_get_record",
+      "description": "Get one record by id"
+    },
+    {
+      "name": "spire_financial_statements",
+      "description": "Income statement and balance sheet from the GL"
+    },
+    {
+      "name": "spire_income_statement_years",
+      "description": "Compare fiscal-year income statements across years and companies"
+    },
+    {
+      "name": "spire_get",
+      "description": "GET any Spire API path (read-only)"
+    }
+  ],
+  "user_config": {
+    "spire_url": {
+      "type": "string",
+      "title": "Spire server URL",
+      "description": "Address of your Spire server including port, e.g. https://192.168.1.20:10880",
+      "default": "https://localhost:10880",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "Spire username",
+      "description": "A Spire user with API access (a dedicated read-only user is best)",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "title": "Spire password",
+      "description": "Password for that Spire user (stored securely by Claude)",
+      "sensitive": true,
+      "required": true
+    },
+    "company": {
+      "type": "string",
+      "title": "Default company",
+      "description": "Spire company database name (optional)",
+      "required": false,
+      "default": ""
+    },
+    "allow_self_signed": {
+      "type": "boolean",
+      "title": "Allow self-signed certificate",
+      "description": "Spire servers usually use a self-signed certificate. Leave on unless yours has a trusted one.",
+      "default": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
